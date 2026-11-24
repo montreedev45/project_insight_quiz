@@ -21,7 +21,7 @@ export default function SidebarTeacher({ isOpen, onClose }: SidebarTeacherProps)
                     <Link
                         to="/"
                         onClick={onClose}
-                        className="font-semibold text-3xl sm:text-4xl text-secondary flex items-center gap-1"
+                        className="font-semibold text-3xl sm:text-4xl text-secondary flex items-start gap-1"
                         aria-label="InsightQuiz"
                     >
                         <Icon icon="andrsrxn:lightbulb-sparkle" width={36} height={36} />

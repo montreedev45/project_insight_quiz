@@ -11,6 +11,7 @@ import Error404 from './pages/Error404';
 import Error500 from './pages/Error500';
 
 import LayoutTeacher from './pages/teacher/Layout';
+import LayoutStudent from './pages/student/LayoutStudent';
 
 import DashboardTeacher from './pages/teacher/dashboard/Dashboard';
 
@@ -42,12 +43,31 @@ import AccountDetailGeneral from './pages/teacher/account/Account-Detail-general
 import AccountDetailSecurity from './pages/teacher/account/Account-Detail-security';
 import AccountDetailNotifications from './pages/teacher/account/Account-Detail-notifications';
 
+import QuizLibraryStudent from './pages/student/quiz/Quiz';
+import QuizDetailStudentFinish from './pages/student/quiz/Quiz-Detail-finish';
+import QuizDetailStudentWorking from './pages/student/quiz/Quiz-Detail-working';
+
+import ClassesStudent from './pages/student/classes/Classes';
+import ClassesDetailStudent from './pages/student/classes/Classes-Detail';
+import ClassesDetailQuizStudent from './pages/student/classes/Classes-Detail-quiz';
+import ClassesDetailStudentsStudent from './pages/student/classes/Classes-Detail-students';
+import ClassesDetailTeacherStudent from './pages/student/classes/Classes-Detail-teacher';
+
+import AnalyticsStudent from './pages/student/analytics/Analytics';
+
+import AccountStudent from './pages/student/account/Account';
+import AccountDetailGeneralStudent from './pages/student/account/Account-Detail-general';
+import AccountDetailSecurityStudent from './pages/student/account/Account-Detail-security';
+import AccountDetailNotificationsStudent from './pages/student/account/Account-Detail-notifications';
+
 
 export default function App() {
   const role = "teacher"
+  const roleStudent = "Student"
   const subjectId = "010203040506"
   const classId = "010203040506"
   const teacherId = "010203040506"
+  const studentId = "010203040506"
 
 
   return (
@@ -60,6 +80,8 @@ export default function App() {
           <Route path="/register" element={<Register />} />
 
           <Route path={`/${role}/*`} element={<LayoutTeacher />}>
+            <Route index element={<Navigate to={`dashboard`} replace />} />
+
             <Route path="dashboard" element={<DashboardTeacher />} />
 
             <Route path='quiz-library' element={<QuizLibrary />} />
@@ -104,7 +126,37 @@ export default function App() {
             <Route path='500' element={<Error500 />} />
           </Route>
 
-          <Route path="/*" element={<Error404 />} />
+          <Route path={`/${roleStudent}/*`} element={<LayoutStudent />}>
+            <Route index element={<Navigate to={`quiz-library`} replace />} />
+
+            <Route path='quiz-library' element={<QuizLibraryStudent />} />
+            <Route path='quiz-library/010203040506' element={<QuizDetailStudentFinish />} />
+            <Route path='quiz-library/111111111111' element={<QuizDetailStudentWorking />} />
+
+            <Route path='classes' element={<ClassesStudent/>}/>
+            <Route path='classes/:classId/*' element={<ClassesDetailStudent/>}>
+              <Route index element={<Navigate to={`quiz`} replace />} />
+              <Route path='quiz' element={<ClassesDetailQuizStudent/>}/>
+              <Route path='students' element={<ClassesDetailStudentsStudent/>}/>
+              <Route path='teacher' element={<ClassesDetailTeacherStudent/>}/>
+              <Route path="*" element={<Error404 />} />
+            </Route>
+
+            <Route path='analytics' element={<AnalyticsStudent/>}/>
+
+            <Route path="account" element={<AccountStudent />}>
+              <Route index element={<Navigate to={`${studentId}/general`} replace />} />
+              <Route path=":studentId">
+                <Route index element={<Navigate to={`general`} replace />} />
+                <Route path="general" element={<AccountDetailGeneralStudent />} />
+                <Route path='security' element={<AccountDetailSecurityStudent/>}/>
+                <Route path='notifications' element={<AccountDetailNotificationsStudent/>}/>
+              </Route>
+              <Route path="*" element={<Error404 />} />
+            </Route>
+            <Route path="*" element={<Error404 />} />
+          </Route>
+
           <Route path='/500' element={<Error500 />} />
         </Routes>
       </BrowserRouter>
