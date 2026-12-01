@@ -38,11 +38,20 @@ model User {
   last_name     String
   avatar        String   @default("avatar1")
   role          Role     @default(STUDENT)
+  institution_id String?
   created_at    DateTime @default(now())
 
+  Institution   Institution? @relation(fields: [institution_id], references: [id], onDelete: SetNull)
   subjects      Subject[]
   enrollments   ClassroomEnrollment[]
   attempts      QuizAttempt[]
+}
+
+model Institution {
+  id            String   @id @default(uuid())
+  name          String
+  created_at    DateTime @default(now())
+  users         User[]
 }
 
 model Subject {
