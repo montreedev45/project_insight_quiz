@@ -1,8 +1,20 @@
-import { Link, NavLink, Outlet } from "react-router-dom"
+import { Link, NavLink, Outlet, useParams } from "react-router-dom"
+import { useSubjectStore } from "../../../stores/subject.store"
+import { useEffect } from "react"
 
 
 export default function SubjectsDetail() {
-    const subjectId = "010203040506"
+    const { subjectId } = useParams<{ subjectId: string }>()
+
+    const subject = useSubjectStore((state) => state.subjects.find((s) => s.id === subjectId))
+    const getAllSubjectsStore = useSubjectStore((state) => state.getAllSubjectsStore)
+
+    //intial load
+    useEffect(() => {
+        getAllSubjectsStore()
+    }, [subjectId])
+
+
     return (
         <>
             <div className="flex flex-col gap-10">
@@ -17,7 +29,7 @@ export default function SubjectsDetail() {
                     >
                         <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                     </svg>
-                    <p className="text-lg font-semibold">Mathematics</p>
+                    <p className="text-lg font-semibold">{subject?.name}</p>
                 </div>
                 <div className="border h-[700px] rounded-lg">
                     <div className="grid border-b-0 rounded-t-lg border-heading grid-cols-5 font-semibold text-sm bg-gray-200">

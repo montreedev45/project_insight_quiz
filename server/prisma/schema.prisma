@@ -43,6 +43,7 @@ model User {
 
   Institution   Institution? @relation(fields: [institution_id], references: [id], onDelete: SetNull)
   subjects      Subject[]
+  classroom     Classroom[]
   enrollments   ClassroomEnrollment[]
   attempts      QuizAttempt[]
 }
@@ -58,6 +59,7 @@ model Subject {
   id            String   @id @default(uuid())
   teacher_id    String
   name          String
+  description   String   @default("")
   created_at    DateTime @default(now())
 
   teacher       User        @relation(fields: [teacher_id], references: [id], onDelete: Cascade)
@@ -78,10 +80,12 @@ model Tag {
 model Classroom {
   id            String   @id @default(uuid())
   subject_id    String
+  teacher_id    String
   name          String
   code          String   @unique
 
   subject       Subject           @relation(fields: [subject_id], references: [id], onDelete: Cascade)
+  teacher       User      @relation(fields: [teacher_id], references: [id], onDelete: Cascade)
   enrollments   ClassroomEnrollment[]
   assignments   QuizAssignment[]
 

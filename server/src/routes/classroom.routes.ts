@@ -5,7 +5,8 @@ import * as classroomController from '../controllers/classroom.controller.js'
 import { verifyToken, verifyTeacher } from "../middlewares/auth.middleware.js";
 const router = Router()
 
-router.post('/', verifyToken, verifyTeacher, validate(classroomValidate.classroomSchema), classroomController.addClassroom)
+router.post('/', verifyToken, verifyTeacher, validate(classroomValidate.createClassroomSchema), classroomController.createClassroom)
+router.get('/', verifyToken, verifyTeacher, classroomController.getAllClassrooms)
 router.post('/enrollment', verifyToken, validate(classroomValidate.classroomEnrollment), classroomController.classroomEnrollment )
 
 export default router;

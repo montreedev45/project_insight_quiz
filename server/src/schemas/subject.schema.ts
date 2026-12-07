@@ -1,7 +1,8 @@
 import {z} from 'zod'
 
-export const addSubjectSchema = z.object({
+export const createSubjectSchema = z.object({
     body: z.object({
-        name: z.string().min(4).max(255),
+        name: z.string().min(1).max(255),
+        decription: z.string().max(200).optional()
     })
 })

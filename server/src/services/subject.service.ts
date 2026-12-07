@@ -1,11 +1,55 @@
 import { prisma } from "../lib/prisma.js"
 
-export const addSubject = async (subjectName: string, teacherId: string) => {
+export const createSubject = async (subjectName: string, subjectDescription: string, teacherId: string) => {
     const existingSubject = await prisma.subject.findFirst({ where: { name: subjectName, teacher_id: teacherId } })
     if (existingSubject) throw new Error("Subject name already exists")
 
-    const subject = await prisma.subject.create({ data: { name: subjectName, teacher_id: teacherId } })
-    if (!subject) throw new Error("Add subject failed")
+    const subject = await prisma.subject.create({
+        data: { name: subjectName, description: subjectDescription, teacher_id: teacherId },
+        include: {
+            teacher: {
+                select: {
+                    id: true,
+                    first_name: true,
+                    last_name: true
+                }
+            }
+        }
+    })
+    if (!subject) throw new Error("Create subject failed")
 
-    return subject;
+    const { created_at: _created_at, teacher_id: _teacher_id, teacher, ...baseSubject } = subject
+    const safeSubject = {
+        ...baseSubject,
+        teacher: {
+            id: teacher.id,
+            first_name: teacher.first_name,
+            last_name: teacher.last_name,
+        }
+    }
+
+    return { subject: safeSubject };
+}
+
+
+export const getAllSubjects = async (teacherId: string) => {
+    const subjects = await prisma.subject.findMany({
+        where: { teacher_id: teacherId },
+        select: {
+            id: true,
+            name: true,
+            description: true,
+            teacher: {
+                select: {
+                    id: true,
+                    first_name: true,
+                    last_name: true
+                }
+            }
+        }
+
+    })
+
+    if (!subjects) throw new Error("Get subjects failed")
+    return { subjects };
 }

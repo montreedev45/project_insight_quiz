@@ -7,10 +7,37 @@ import { useForm } from "react-hook-form";
 import { RegisterSchema, type RegisterPayload } from "../../schemas/auth.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerApi } from "../../api/auth.api";
+import { getInstitutionApi } from "../../api/institution.api";
+import { useEffect } from "react";
+import { useInstitutionStore } from "../../stores/institution.store";
 
 export default function Register() {
   const navigate = useNavigate();
   const setAuth = useAuthStore((state) => state.setAuth);
+  const institutions = useInstitutionStore((state) => state.institutions);
+  const setInstitutions = useInstitutionStore((state) => state.setInstitutions)
+
+  useEffect(() => {
+    let isMounted = true;
+    const fetchInstitutions = async () => {
+      try {
+        const list = await getInstitutionApi();
+        if (isMounted) {
+          setInstitutions(list);
+        }
+      } catch (error) {
+        if (!isMounted) {
+          setInstitutions([])
+        }
+      }
+    }
+
+    fetchInstitutions()
+
+    return () => {
+      isMounted = false;
+    }
+  }, [setInstitutions])
 
   const {
     register,
@@ -111,7 +138,7 @@ export default function Register() {
                 />
                 <Icon
                   icon="mdi:eye"
-                  className="absolute top-11 right-3 text-gray-400"
+                  className="absolute bottom-3 right-3 text-gray-400"
                 />
                 {errors.password && (
                   <p className="text-red-500 text-sm">
@@ -135,7 +162,7 @@ export default function Register() {
                 />
                 <Icon
                   icon="mdi:eye"
-                  className="absolute top-11 right-3 text-gray-400"
+                  className="absolute bottom-3 right-3 text-gray-400"
                 />
                 {errors.confirmPassword && (
                   <p className="text-red-500 text-sm">
@@ -190,11 +217,15 @@ export default function Register() {
                   <select
                     id="institution_id"
                     {...register("institution_id")}
-                    className="w-full outline-0 bg-transparent"
+                    className="w-full outline-0 bgExpected corresponding JSX closing tag for 'option'.ts(17002)-transparent"
                   >
-                    <option value="c8d736f8-55b8-4363-8011-29af3f7e7561">
-                      School 1
-                    </option>
+
+                    {institutions.map((item) => (
+                      <option key={item.id} value={item.id} >
+                        {item.name}
+                      </option>
+                    ))
+                    }
                   </select>
                 </span>
                 {errors.institution_id && (
@@ -227,8 +258,8 @@ export default function Register() {
               </a>
             </p>
           </form>
-        </div>
-      </div>
+        </div >
+      </div >
     </>
   );
 }

@@ -1,8 +1,8 @@
 import { prisma } from "../lib/prisma.js"
 
-export const addClassroom = async (subjectId: string, classroomName: string, code: string) => {
+export const createClassroom = async (subjectId: string, teacherId: string, classroomName: string, code: string) => {
     const existingSubject = await prisma.subject.findUnique({
-        where: { id: subjectId }
+        where: { id: subjectId },
     });
     if (!existingSubject) throw new Error("Subject not found");
 
@@ -14,13 +14,44 @@ export const addClassroom = async (subjectId: string, classroomName: string, cod
     const classroom = await prisma.classroom.create({
         data: {
             subject_id: subjectId,
+            teacher_id: teacherId,
             name: classroomName,
             code: code
+        },
+        include: {
+            teacher: {
+                select: {
+                    id: true,
+                    first_name: true,
+                    last_name: true
+                }
+            }
         }
     });
     if (!classroom) throw new Error("Add classroom failed");
 
-    return classroom;
+    return { classroom };
+}
+
+export const getAllClassrooms = async (teacherId: string) => {
+    const classrooms = await prisma.classroom.findMany({
+        where: { teacher_id: teacherId },
+        select: {
+            id: true,
+            name: true,
+            code: true,
+            teacher: {
+                select: {
+                    id: true,
+                    first_name: true,
+                    last_name: true
+                }
+            }
+        }
+    })
+
+    if (!classrooms) throw new Error("Get all classrooms failed")
+    return { classrooms }
 }
 
 export const classroomEnrollment = async (classroomId: string, studentId: string) => {

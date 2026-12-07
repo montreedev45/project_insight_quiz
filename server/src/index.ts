@@ -7,6 +7,7 @@ import classroomRoutes from './routes/classroom.routes.js'
 import quizRoutes from './routes/quiz.routes.js'
 import assignmentRoutes from './routes/assignment.routes.js'
 import attemptRoutes from './routes/attempt.routes.js'
+import institutionRoutes from './routes/institution.routes.js'
 
 const app = express()
 const PORT = process.env.PORT || 5000
@@ -20,6 +21,7 @@ app.use('/api/classroom', classroomRoutes)
 app.use('/api/quiz', quizRoutes)
 app.use('/api/assignment', assignmentRoutes)
 app.use('/api/attempt', attemptRoutes)
+app.use('/api/institution', institutionRoutes)
 
 app.get('/api/health', (req: Request, res: Response) => {
     res.json({

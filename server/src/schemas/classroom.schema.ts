@@ -1,9 +1,9 @@
 import { z } from 'zod'
 
-export const classroomSchema = z.object({
+export const createClassroomSchema = z.object({
     body: z.object({
-        subjectId: z.string().min(6).max(100),
-        name: z.string().min(6).max(100)
+        name: z.string().min(1).max(100),
+        subjectId: z.string().trim().min(1, "Please select a subject")
     })
 })
 

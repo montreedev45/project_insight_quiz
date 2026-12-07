@@ -6,7 +6,7 @@ import type {
   CheckAuthResponse,
   Role
 } from "../types/auth.types";
-import type { LoginPayload, RegisterPayload, RegisterRequestPayload } from "../schemas/auth.schema";
+import type { LoginPayload, RegisterRequestPayload } from "../schemas/auth.schema";
 
 export const loginApi = async (
   payload: LoginPayload

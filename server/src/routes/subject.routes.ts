@@ -6,6 +6,7 @@ import { verifyToken, verifyTeacher } from "../middlewares/auth.middleware.js";
 
 const router = Router()
 
-router.post("/", verifyToken, verifyTeacher, validate(subjectValidate.addSubjectSchema), subjectController.addSubject)
+router.post("/", verifyToken, verifyTeacher, validate(subjectValidate.createSubjectSchema), subjectController.createSubject)
+router.get("/", verifyToken, verifyTeacher, subjectController.getAllSubjects)
 
 export default router;
