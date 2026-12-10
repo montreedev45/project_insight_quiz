@@ -2,14 +2,29 @@ import type { ApiResponse } from "./auth.types";
 
 // create subject
 export interface SubjectItem {
-    id:string;
+    id: string;
     name: string;
     description?: string | null;
     teacher: {
-        id:string;
+        id: string;
         first_name: string;
         last_name: string;
     }
+}
+
+export interface CreateSubjectModalProps {
+    isOpen: boolean;
+    onClose: () => void;
+    onCreated: (newSubject: SubjectItem) => void;
+}
+
+export interface EditSubjectProps {
+    subject: {
+        id: string,
+        name: string,
+        description?: string | null
+    },
+    onSaved: (updated: SubjectItem) => void
 }
 
 export type CreateSubjectApiResponse = ApiResponse<{
@@ -18,4 +33,8 @@ export type CreateSubjectApiResponse = ApiResponse<{
 
 export type GetAllSubjectsApiResponse = ApiResponse<{
     subjects: SubjectItem[]
+}>
+
+export type EditSubjectApiResponse = ApiResponse<{
+    subject: SubjectItem
 }>

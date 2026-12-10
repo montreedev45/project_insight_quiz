@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import { prisma } from "../lib/prisma.js"
 
 export const createClassroom = async (subjectId: string, teacherId: string, classroomName: string, code: string) => {
@@ -65,4 +66,39 @@ export const classroomEnrollment = async (classroomId: string, studentId: string
     if (!enrollment) throw new Error("Enrollment failed")
 
     return enrollment
+}
+
+type EditSubjectInput = {
+    name?: string | undefined;
+};
+
+export const editClassroom = async (classroomId: string, input: EditSubjectInput) => {
+    const updateData: Prisma.ClassroomUpdateInput = {}
+
+    if (input.name !== undefined) {
+        const trimmedName = input.name.trim();
+        if (!trimmedName) {
+            throw new Error("Classroom name cannot be empty.");
+        }
+        updateData.name = trimmedName;
+    }
+
+    const classroom = await prisma.classroom.update({
+        where: { id: classroomId },
+        data: updateData,
+        select: {
+            id: true,
+            name: true,
+            code: true,
+            teacher: {
+                select: {
+                    id: true,
+                    first_name: true,
+                    last_name: true,
+                },
+            },
+        },
+    })
+
+    return { classroom }
 }

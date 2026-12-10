@@ -9,7 +9,8 @@ interface ClassroomStoreState {
     error: string | null,
 
     createClassroom: (classroom: ClassroomItem) => void,
-    getAllClassrooms: () => void
+    getAllClassrooms: () => void,
+    editClassroom: (classroom: ClassroomItem) => void
 }
 
 export const useClassroomStore = create<ClassroomStoreState>((set) => ({
@@ -27,11 +28,17 @@ export const useClassroomStore = create<ClassroomStoreState>((set) => ({
             const classrooms = await getAllClassroomApi();
             set({ classrooms, isLoading: false })
         } catch (err) {
-            set({ 
+            set({
                 error: err instanceof Error ? err.message : "Failed to get all classroom",
                 isLoading: false
-             })
+            })
         }
+    },
+
+    editClassroom: async (classroom) => {
+        set((state) => ({
+            classrooms: state.classrooms.map((item) => item.id === classroom.id ? classroom : item)
+        }))
     }
 
 }))

@@ -1,5 +1,5 @@
-import type { CreateSubjectPayload } from "../schemas/subject.schema"
-import type { SubjectItem, CreateSubjectApiResponse, GetAllSubjectsApiResponse } from "../types/subject.types"
+import type { CreateSubjectPayload, EditSubjectPayload } from "../schemas/subject.schema"
+import type { SubjectItem, CreateSubjectApiResponse, GetAllSubjectsApiResponse, EditSubjectApiResponse } from "../types/subject.types"
 import { api } from "./client"
 
 export const createSubjectApi = async (payload: CreateSubjectPayload): Promise<SubjectItem> => {
@@ -9,9 +9,16 @@ export const createSubjectApi = async (payload: CreateSubjectPayload): Promise<S
     return subject
 }
 
-export const getAllSubjects = async (): Promise<SubjectItem[]> => {
+export const getAllSubjectsApi = async (): Promise<SubjectItem[]> => {
     const res = await api.get<GetAllSubjectsApiResponse>('/api/subject')
     const { subjects } = res.data.data
 
     return subjects
+}
+
+export const editSubjectApi = async (subjectId: string, payload: EditSubjectPayload): Promise<SubjectItem> => {
+    const res = await api.patch<EditSubjectApiResponse>(`/api/subject/${subjectId}`, payload)
+    const { subject } = res.data.data
+
+    return subject
 }

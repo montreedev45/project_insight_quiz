@@ -8,5 +8,6 @@ const router = Router()
 
 router.post("/", verifyToken, verifyTeacher, validate(subjectValidate.createSubjectSchema), subjectController.createSubject)
 router.get("/", verifyToken, verifyTeacher, subjectController.getAllSubjects)
+router.patch('/:subjectId', verifyToken, verifyTeacher, validate(subjectValidate.editSubjectSchema), subjectController.editSubject)
 
 export default router;

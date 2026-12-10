@@ -7,6 +7,7 @@ const router = Router()
 
 router.post('/', verifyToken, verifyTeacher, validate(classroomValidate.createClassroomSchema), classroomController.createClassroom)
 router.get('/', verifyToken, verifyTeacher, classroomController.getAllClassrooms)
+router.patch('/:classroomId', verifyToken, verifyTeacher, validate(classroomValidate.editClassroomSchema), classroomController.editClassroom)
 router.post('/enrollment', verifyToken, validate(classroomValidate.classroomEnrollment), classroomController.classroomEnrollment )
 
 export default router;

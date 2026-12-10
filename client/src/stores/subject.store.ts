@@ -1,14 +1,15 @@
 import { create } from "zustand";
 import type { SubjectItem } from "../types/subject.types";
-import { getAllSubjects } from "../api/subject.api";
+import { getAllSubjectsApi } from "../api/subject.api";
 
 interface SubjetStoreState {
     subjects: SubjectItem[],
     isLoading: boolean;
     error: string | null
 
-    getAllSubjectsStore: () => void
+    getAllSubjectsStore: () => void;
     createSubject: (subject: SubjectItem) => void;
+    editSubject: (subject: SubjectItem) => void;
 
 }
 
@@ -20,10 +21,10 @@ export const useSubjectStore = create<SubjetStoreState>((set) => ({
     getAllSubjectsStore: async () => {
         set({ isLoading: true, error: null })
         try {
-            const subjects = await getAllSubjects();
+            const subjects = await getAllSubjectsApi();
             set({ subjects, isLoading: false })
         } catch (err) {
-            set({ 
+            set({
                 error: err instanceof Error ? err.message : "Failed to get all subjects",
                 isLoading: false
             })
@@ -32,5 +33,9 @@ export const useSubjectStore = create<SubjetStoreState>((set) => ({
 
     createSubject: (subject) => {
         set((state) => ({ subjects: [subject, ...state.subjects] }))
+    },
+
+    editSubject: async (subject) => {
+        set((state) => ({ subjects: state.subjects.map((item) => item.id === subject.id ? subject : item) }))
     }
 }))

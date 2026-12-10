@@ -28,7 +28,7 @@ export default function Subjects() {
         <>
             <div className="flex flex-col gap-10">
                 <div className="flex flex-col sm:flex-row gap-5 justify-between">
-                    <p className="text-xl font-semibold whitespace-nowrap">Subjects (4)</p>
+                    <p className="text-xl font-semibold whitespace-nowrap">Subjects ({subjects.length})</p>
                     <div className="flex flex-row justify-end gap-5">
                         <div className="relative flex items-center">
                             <Icon icon="akar-icons:search" width={20} height={20} className="absolute left-2 text-gray-300" />
@@ -48,6 +48,7 @@ export default function Subjects() {
                                 <Icon icon="pinhead:three-dots-up-down" />
                             </div>
                             <p className="text-xl font-semibold">{item.name}</p>
+                            <p className="text-sm font-normal">{item.description}</p>
                             <div className="flex justify-between mt-2">
                                 <span className="font-semibold text-sm">3 Class</span>
                                 <span className="font-semibold text-sm">2 Quiz</span>

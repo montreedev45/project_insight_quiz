@@ -104,7 +104,7 @@ export default function App() {
                 </Route>
 
                 <Route path='classes' element={<Classes />} />
-                <Route path={`classes/:classId/*`} element={<ClassesDetail />}>
+                <Route path={`classes/:classroomId/*`} element={<ClassesDetail />}>
                   <Route path='general' element={<ClassesDetailGeneral />} />
                   <Route path='subjects' element={<ClassesDetailSubjects />} />
                   <Route path='quiz' element={<ClassesDetailQuiz />} />

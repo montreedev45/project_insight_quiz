@@ -1,15 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { createSubjectSchema, type CreateSubjectPayload } from "../schemas/subject.schema";
-import type { SubjectItem } from "../types/subject.types";
+import type { CreateSubjectModalProps, SubjectItem } from "../types/subject.types";
 import { createSubjectApi } from "../api/subject.api";
 import { useEffect } from "react";
-
-interface CreateSubjectModalProps {
-    isOpen: boolean;
-    onClose: () => void;
-    onCreated: (newSubject: SubjectItem) => void;
-}
 
 export function CreateSubjectModal({ isOpen, onClose, onCreated }: CreateSubjectModalProps) {
     const { register, handleSubmit, reset, setError, formState: { errors, isSubmitting } } = useForm<CreateSubjectPayload>({

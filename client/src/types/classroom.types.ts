@@ -19,3 +19,7 @@ export type CreateClassroomApiResponse = ApiResponse<{
 export type GetAllClassroomsApiResponse = ApiResponse<{
     classrooms: ClassroomItem[]
 }>
+
+export type EditClassroomApiResponse = ApiResponse<{
+    classroom: ClassroomItem
+}>

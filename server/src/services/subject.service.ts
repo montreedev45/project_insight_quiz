@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client"
 import { prisma } from "../lib/prisma.js"
 
 export const createSubject = async (subjectName: string, subjectDescription: string, teacherId: string) => {
@@ -53,3 +54,44 @@ export const getAllSubjects = async (teacherId: string) => {
     if (!subjects) throw new Error("Get subjects failed")
     return { subjects };
 }
+
+
+type EditSubjectInput = {
+    name?: string | undefined;
+    description?: string | undefined;
+};
+
+export const editSubject = async (subjectId: string, input: EditSubjectInput) => {
+    const updateData: Prisma.SubjectUpdateInput = {};
+
+    if (input.name !== undefined) {
+        const trimmedName = input.name.trim();
+        if (!trimmedName) {
+            throw new Error("Subject name cannot be empty.");
+        }
+        updateData.name = trimmedName;
+    }
+
+    if (input.description !== undefined) {
+        updateData.description = input.description.trim();
+    }
+
+    const subject = await prisma.subject.update({
+        where: { id: subjectId },
+        data: updateData,
+        select: {
+            id: true,
+            name: true,
+            description: true,
+            teacher: {
+                select: {
+                    id: true,
+                    first_name: true,
+                    last_name: true,
+                },
+            },
+        },
+    });
+
+    return { subject };
+};

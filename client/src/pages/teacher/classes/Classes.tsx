@@ -19,14 +19,14 @@ export default function Classes() {
         getAllClassrooms()
     }, [])
 
-    const handleCreate = (item: ClassroomItem) => {
+    const handleClickItem = (item: ClassroomItem) => {
         navigate(`/teacher/classes/${item.id}/general`)
     }
     return (
         <>
             <div className="flex flex-col gap-10">
                 <div className="flex flex-col sm:flex-row gap-5 justify-between">
-                    <p className="text-xl font-semibold whitespace-nowrap">Classes (4)</p>
+                    <p className="text-xl font-semibold whitespace-nowrap">Classes ({classrooms.length})</p>
                     <div className="flex flex-row justify-end gap-5">
                         <div className="relative flex items-center">
                             <Icon icon="akar-icons:search" width={20} height={20} className="absolute left-2 text-gray-300" />
@@ -40,7 +40,7 @@ export default function Classes() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 place-items-center gap-15 max-h-[600px] p-5 overflow-auto">
                     {classrooms.map((item) => (
-                        <div key={item.id} onClick={() => handleCreate(item)} className="cursor-pointer hover:scale-105 transition-all flex  flex-col  gap-5 w-full max-w-[300px] p-5 border border-l-8 border-gray-300 rounded-2xl text-heading">
+                        <div key={item.id} onClick={() => handleClickItem(item)} className="cursor-pointer hover:scale-105 transition-all flex  flex-col  gap-5 w-full max-w-[300px] p-5 border border-l-8 border-gray-300 rounded-2xl text-heading">
                             <div className="flex items-center justify-between">
                                 <span className="py-0.5 gap-2 flex items-center text-heading text-lg font-semibold rounded-lg">{item.name}</span>
                                 <Icon icon="pinhead:three-dots-up-down" />
